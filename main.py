@@ -213,29 +213,38 @@ def run_pipeline_on_pdf(pdf_path: str, user_question: str):
         print("⚠️ Low confidence extractive answer.")
         print("📚 Based on the retrieved textbook content, the basic types in Haskell include:\n")
 
-        found = set()
-        joined_text = " ".join([p for _, p, _ in top])
+        
+        found = {}
 
-        if "Bool" in joined_text:
-            found.add("• Bool — logical values True and False")
+        def add_fact(fact, title):
+            if fact not in found:
+                found[fact] = title
 
-        if "[" in joined_text and "]" in joined_text:
-            found.add("• Lists — written as [T], e.g., [Bool], [Char]")
+        for title, passage, _ in top:
+            if "Bool" in passage:
+                add_fact("• Bool — logical values True and False", title)
+            if "Char" in passage:
+                add_fact("• Char — single characters", title)
+            if "[T]" in passage or "[Bool]" in passage or "[Char]" in passage:
+                add_fact("• Lists — written as [T], e.g., [Bool], [Char]", title)
+            if "(" in passage and "," in passage and ")" in passage:
+                add_fact("• Tuples — fixed-size collections, e.g., (Bool, Char)", title)
+            if "::" in passage:
+                add_fact("• Explicit type annotations using ::", title)
+            if "String" in passage or "[Char]" in passage:
+                    add_fact("• String — a list of characters (same as [Char])", title)
 
-        if "(" in joined_text and "," in joined_text and ")" in joined_text:
-            found.add("• Tuples — fixed-size collections, e.g., (Bool, Char)")
+        for fact, title in sorted(found.items()):
+            print(f"{fact}  [{title}]")
 
-        if "Char" in joined_text:
-            found.add("• Char — single characters")
 
-        if "::" in joined_text:
-            found.add("• Explicit type annotations using ::")
+
 
         for item in sorted(found):
             print(item)
 
-    else:
-        print(best["answer"])
+        else:
+            print(best["answer"])
 
 
 
