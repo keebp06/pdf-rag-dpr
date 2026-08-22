@@ -1,0 +1,13 @@
+{
+  "pdf_path": "path/to/your/document.pdf",
+  "cases": [
+    {
+      "question": "What are the basic types described in the document?",
+      "expected_answer_substring": "Bool"
+    },
+    {
+      "question": "How is a list type written?",
+      "expected_answer_substring": "[T]"
+    }
+  ]
+}

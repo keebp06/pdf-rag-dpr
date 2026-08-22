@@ -1,7 +1,8 @@
 __pycache__/
 *.pyc
 .env
+.rag_cache/
+*.pdf
+!scripts/*.py
+.pytest_cache/
 .venv/
-venv/
-.DS_Store
-textbook.pdf
